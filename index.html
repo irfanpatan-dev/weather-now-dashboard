@@ -6,12 +6,18 @@
   <title>WeatherNow — City Weather Dashboard</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="weather-sunny">
   <div class="app-container">
     <!-- Header & Search Bar -->
     <header class="app-header">
-      <h1 class="app-title">WeatherNow</h1>
-      <form class="search-form" id="search-form" role="search">
+      <div class="header-top">
+        <h1 class="app-title">WeatherNow</h1>
+        <button type="button" id="unit-toggle" class="unit-toggle-btn" aria-label="Toggle temperature unit">
+          °C / °F
+        </button>
+      </div>
+
+      <form class="search-form" id="search-form" role="search" novalidate>
         <label for="city-input" class="visually-hidden">Search city</label>
         <input
           type="text"
@@ -19,109 +25,23 @@
           class="search-input"
           placeholder="Enter city name (e.g., Tirupati, Bengaluru)..."
           aria-label="Search city"
-          required
         />
         <button type="submit" class="search-btn">Search</button>
       </form>
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
     </header>
 
+    <!-- Current Weather Card (Populated by JavaScript) -->
     <main class="dashboard-main">
-      <!-- Current Weather Card -->
-      <section class="current-weather-card" aria-label="Current Weather">
-        <div class="current-primary">
-          <div class="location-info">
-            <h2 class="current-city" id="current-city">Tirupati, IN</h2>
-            <p class="current-date" id="current-date">Thursday, 17 Dec</p>
-            <p class="current-condition" id="current-condition">Partly Cloudy</p>
-          </div>
-          <div class="temp-display">
-            <span class="current-icon" id="current-icon" aria-hidden="true">⛅</span>
-            <span class="current-temp" id="current-temp">28°C</span>
-          </div>
-        </div>
-
-        <div class="current-details">
-          <div class="detail-item">
-            <span class="detail-label">Humidity</span>
-            <span class="detail-value" id="current-humidity">62%</span>
-          </div>
-          <div class="detail-item">
-            <span class="detail-label">Wind Speed</span>
-            <span class="detail-value" id="current-wind">14 km/h</span>
-          </div>
-          <div class="detail-item">
-            <span class="detail-label">Feels Like</span>
-            <span class="detail-value" id="current-feels-like">30°C</span>
-          </div>
-        </div>
+      <section class="current-weather-card" id="current-weather" aria-label="Current Weather">
+        <!-- Rendered dynamically by renderCurrent() -->
       </section>
 
-      <!-- 7-Day Forecast Section -->
+      <!-- 7-Day Forecast Section (Populated by JavaScript) -->
       <section class="forecast-section" aria-label="7-Day Forecast">
-        <h3 class="section-heading">7-Day Forecast</h3>
-        <div class="forecast-row" id="forecast-row">
-          <article class="forecast-card">
-            <p class="forecast-day">Fri</p>
-            <span class="forecast-icon" aria-hidden="true">☀️</span>
-            <div class="forecast-temps">
-              <span class="temp-max">30°</span>
-              <span class="temp-min">21°</span>
-            </div>
-          </article>
-
-          <article class="forecast-card">
-            <p class="forecast-day">Sat</p>
-            <span class="forecast-icon" aria-hidden="true">⛅</span>
-            <div class="forecast-temps">
-              <span class="temp-max">29°</span>
-              <span class="temp-min">20°</span>
-            </div>
-          </article>
-
-          <article class="forecast-card">
-            <p class="forecast-day">Sun</p>
-            <span class="forecast-icon" aria-hidden="true">🌦️</span>
-            <div class="forecast-temps">
-              <span class="temp-max">27°</span>
-              <span class="temp-min">19°</span>
-            </div>
-          </article>
-
-          <article class="forecast-card">
-            <p class="forecast-day">Mon</p>
-            <span class="forecast-icon" aria-hidden="true">🌧️</span>
-            <div class="forecast-temps">
-              <span class="temp-max">26°</span>
-              <span class="temp-min">19°</span>
-            </div>
-          </article>
-
-          <article class="forecast-card">
-            <p class="forecast-day">Tue</p>
-            <span class="forecast-icon" aria-hidden="true">☁️</span>
-            <div class="forecast-temps">
-              <span class="temp-max">28°</span>
-              <span class="temp-min">20°</span>
-            </div>
-          </article>
-
-          <article class="forecast-card">
-            <p class="forecast-day">Wed</p>
-            <span class="forecast-icon" aria-hidden="true">☀️</span>
-            <div class="forecast-temps">
-              <span class="temp-max">31°</span>
-              <span class="temp-min">21°</span>
-            </div>
-          </article>
-
-          <article class="forecast-card">
-            <p class="forecast-day">Thu</p>
-            <span class="forecast-icon" aria-hidden="true">☀️</span>
-            <div class="forecast-temps">
-              <span class="temp-max">31°</span>
-              <span class="temp-min">22°</span>
-            </div>
-          </article>
+        <h2 class="section-title">7-Day Forecast</h2>
+        <div class="forecast-grid" id="forecast-grid">
+          <!-- Rendered dynamically by renderForecast() -->
         </div>
       </section>
     </main>
