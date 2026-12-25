@@ -16,3 +16,6 @@ A clean, responsive static weather dashboard layout built with semantic HTML5 an
 ## How to Run
 Open `index.html` directly in any browser or launch with VS Code Live Server. 
 - Verified mobile responsiveness at 375x645 and published Week 1 demo on LinkedIn. 
+ 
+## Week 2 Features 
+- Dynamic weather rendering from JavaScript data objects, Celsius/Fahrenheit toggle, and search form validation. 
